@@ -1,0 +1,94 @@
+### 1. Health check
+GET {{baseUrl}}/health
+Accept: application/json
+
+### 2. Create a valid friend request
+POST {{baseUrl}}/api/friend-requests
+Content-Type: application/json
+
+{
+  "requester_name": "Timur Kamarayev",
+  "receiver_name": "John Doe",
+  "status": "pending",
+  "message": "Let us connect."
+}
+
+### 3. Create invalid request with missing requester_name
+POST {{baseUrl}}/api/friend-requests
+Content-Type: application/json
+
+{
+  "receiver_name": "Jane Smith",
+  "status": "pending"
+}
+
+### 4. Create invalid request with missing receiver_name
+POST {{baseUrl}}/api/friend-requests
+Content-Type: application/json
+
+{
+  "requester_name": "Alice Wilson",
+  "status": "pending"
+}
+
+### 5. Create invalid request with same requester and receiver
+POST {{baseUrl}}/api/friend-requests
+Content-Type: application/json
+
+{
+  "requester_name": "Same Person",
+  "receiver_name": "Same Person",
+  "status": "pending"
+}
+
+### 6. Create invalid request with invalid status
+POST {{baseUrl}}/api/friend-requests
+Content-Type: application/json
+
+{
+  "requester_name": "Timur Kamarayev",
+  "receiver_name": "Bob Johnson",
+  "status": "invalid-status-here"
+}
+
+### 7. Get all friend requests
+GET {{baseUrl}}/api/friend-requests
+Accept: application/json
+
+### 8. Get one friend request by ID (Use a real ID after creation)
+GET {{baseUrl}}/api/friend-requests/1
+Accept: application/json
+
+### 9. Update a friend request
+PUT {{baseUrl}}/api/friend-requests/1
+Content-Type: application/json
+
+{
+  "requester_name": "Timur Kamarayev",
+  "receiver_name": "Johnathan Doe",
+  "status": "accepted",
+  "message": "Updated request text."
+}
+
+### 10. Update only status
+PATCH {{baseUrl}}/api/friend-requests/1/status
+Content-Type: application/json
+
+{
+  "status": "cancelled"
+}
+
+### 11. Filter by status
+GET {{baseUrl}}/api/friend-requests/status/pending
+Accept: application/json
+
+### 12. Search by name
+GET {{baseUrl}}/api/friend-requests/search?query=Timur
+Accept: application/json
+
+### 13. Delete a friend request
+DELETE {{baseUrl}}/api/friend-requests/1
+
+### 14. Get non-existing request, 404 example
+GET {{baseUrl}}/api/friend-requests/9999
+Accept: application/json

@@ -1,0 +1,38 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 15
+      arrivalRate: 5
+      name: "Sustained load phase"
+  defaults:
+    headers:
+      Content-Type: "application/json"
+
+scenarios:
+  - name: "Health and retrieve requests"
+    flow:
+      - get:
+          url: "/health"
+      - get:
+          url: "/api/friend-requests"
+
+  - name: "Create, view, update status, and delete a friend request"
+    flow:
+      - post:
+          url: "/api/friend-requests"
+          json:
+            requester_name: "Artillery Tester"
+            receiver_name: "Load Tester"
+            status: "pending"
+            message: "Performance checking in progress"
+          capture:
+            - json: "$.id"
+              as: "requestId"
+      - get:
+          url: "/api/friend-requests/{{ requestId }}"
+      - patch:
+          url: "/api/friend-requests/{{ requestId }}/status"
+          json:
+            status: "accepted"
+      - delete:
+          url: "/api/friend-requests/{{ requestId }}"

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friend Request Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <h1 data-testid="app-title" class="main-title">Friend Request Management</h1>
+      <p class="subtitle">Complete web application for software testing and evaluation</p>
+    </header>
+
+    <main class="main-content">
+      <!-- Dashboard counts area -->
+      <section class="dashboard-section card-section">
+        <div class="count-card">
+          <span class="count-label">Total</span>
+          <span id="count-total" data-testid="count-total" class="count-value">0</span>
+        </div>
+        <div class="count-card">
+          <span class="count-label">Pending</span>
+          <span id="count-pending" data-testid="count-pending" class="count-value">0</span>
+        </div>
+        <div class="count-card">
+          <span class="count-label">Accepted</span>
+          <span id="count-accepted" data-testid="count-accepted" class="count-value">0</span>
+        </div>
+        <div class="count-card">
+          <span class="count-label">Rejected</span>
+          <span id="count-rejected" data-testid="count-rejected" class="count-value">0</span>
+        </div>
+        <div class="count-card">
+          <span class="count-label">Cancelled</span>
+          <span id="count-cancelled" data-testid="count-cancelled" class="count-value">0</span>
+        </div>
+      </section>
+
+      <!-- Create / Edit Request Form -->
+      <section class="card-section">
+        <h2 id="form-heading" class="section-title">Manage Friend Request</h2>
+        <form data-testid="request-form" id="requestForm" class="form">
+          <input type="hidden" id="requestId" value="">
+          
+          <div class="form-group">
+            <label for="requester_name">Requester Name</label>
+            <input type="text" id="requester_name" data-testid="requester-name-input" placeholder="e.g. Timur Kamarayev">
+          </div>
+
+          <div class="form-group">
+            <label for="receiver_name">Receiver Name</label>
+            <input type="text" id="receiver_name" data-testid="receiver-name-input" placeholder="e.g. John Doe">
+          </div>
+
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" data-testid="status-select">
+              <option value="pending">Pending</option>
+              <option value="accepted">Accepted</option>
+              <option value="rejected">Rejected</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="message">Message (Optional)</label>
+            <textarea id="message" data-testid="message-input" rows="3" placeholder="Add a short text for your request..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" data-testid="create-request-button" class="btn primary-btn">Create Request</button>
+            <button type="submit" id="updateBtn" data-testid="update-request-button" class="btn secondary-btn" style="display:none;">Update Request</button>
+            <button type="button" id="clearBtn" data-testid="clear-form-button" class="btn outline-btn">Clear Form</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Feedback Area -->
+      <div id="feedbackArea" class="feedback-container">
+        <div id="successMsg" data-testid="success-message" class="alert alert-success" style="display:none;"></div>
+        <div id="errorMsg" data-testid="error-message" class="alert alert-danger" style="display:none;"></div>
+      </div>
+
+      <!-- Filters and Search Area -->
+      <section class="toolbar card-section">
+        <div class="search-box">
+          <label for="searchQuery" class="visually-hidden">Search by Name</label>
+          <input type="text" id="searchQuery" data-testid="search-input" placeholder="Search by name...">
+        </div>
+        <div class="filter-box">
+          <label for="filterStatus" class="visually-hidden">Filter Status</label>
+          <select id="filterStatus" data-testid="status-filter-select">
+            <option value="">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="accepted">Accepted</option>
+            <option value="rejected">Rejected</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <button type="button" id="refreshBtn" data-testid="refresh-button" class="btn outline-btn">Refresh List</button>
+      </section>
+
+      <!-- Friend Requests List Table -->
+      <section class="card-section">
+        <h2 class="section-title">Friend Requests</h2>
+        <div class="table-responsive">
+          <table data-testid="requests-list" class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Requester</th>
+                <th>Receiver</th>
+                <th>Status</th>
+                <th>Message</th>
+                <th>Created At</th>
+                <th>Updated At</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="requestsBody">
+              <!-- Dynamically rendered rows -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer class="app-footer">
+      <p>Developer: Timur Kamarayev | Student ID: 10623194</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
